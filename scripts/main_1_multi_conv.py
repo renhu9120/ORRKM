@@ -31,7 +31,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from algorithms.algs.alg_orkm import alg_orkm
-from algorithms.constants import DEFAULT_ALPHA_SCALE, DEFAULT_CRKM_OMEGA, DEFAULT_MU_MAX
+from algorithms.constants import DEFAULT_ALPHA_SCALE, DEFAULT_MU_MAX
 from algorithms.constants import DEFAULT_ORKM_OMEGA_PROBE, DEFAULT_POWER_ITERS
 from core.octonion_inner import intensity_measurements_explicit
 from core.octonion_ops import normalize_oct_signal
@@ -152,21 +152,6 @@ def _call_solver(
             stop_err=0.0,
             verbose=verbose,
             progress_every=progress_every,
-            **kw,
-        )
-    if name == "alg_crkm":
-        return fn(
-            A,
-            y,
-            T,
-            seed=seed,
-            power_iters=int(kw.pop("power_iters", DEFAULT_POWER_ITERS)),
-            omega=kw.pop("omega", DEFAULT_CRKM_OMEGA),
-            x_true_proc=x_true,
-            stop_err=0.0,
-            verbose=verbose,
-            progress_every=progress_every,
-            init_scale_mode=str(kw.pop("init_scale_mode", "generalized_wf")),
             **kw,
         )
     if name == "alg_real_rkm_cat_from_oct_signal":
